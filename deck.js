@@ -22,4 +22,5 @@ let x0=null;view.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passi
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const a=e.key;if(a==='o'||a==='O')return over(grid.hidden);if(a==='Escape')return over(false);if(a==='f'||a==='F')return full();if(!grid.hidden)return;
  if((a===' '||a==='Enter')&&e.target.closest('button,a'))return;
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(a)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(a)){e.preventDefault();prev()}else if(a==='Home')show(0);else if(a==='End')show(N-1)});
+stage.addEventListener('error',e=>{if(e.target.tagName!=='IMG'||!navigator.onLine)return;let t=0;try{t=+sessionStorage.r||0;if(Date.now()-t<6e4)return;sessionStorage.r=Date.now()}catch{return}location.reload()},true);
 addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);addEventListener('hashchange',()=>{if(hash()!==n)show(hash())});fit();show(hash());
