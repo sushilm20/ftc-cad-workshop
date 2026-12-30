@@ -17,7 +17,7 @@ const full=()=>document.fullscreenElement?document.exitFullscreen():document.doc
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;document.getElementById('all').onclick=()=>over(grid.hidden);
 const fb=document.getElementById('full');if(document.fullscreenEnabled)fb.onclick=full;else fb.hidden=true;
 [...grid.children].forEach((b,i)=>b.onclick=()=>{over(false);show(i)});
-view.onclick=e=>e.clientX<innerWidth*.3?prev():next();
+view.onclick=e=>e.target.closest('a')?0:e.clientX<innerWidth*.3?prev():next();
 let x0=null;view.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});view.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45){e.preventDefault();d<0?next():prev()}});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const a=e.key;if(a==='o'||a==='O')return over(grid.hidden);if(a==='Escape')return over(false);if(a==='f'||a==='F')return full();if(!grid.hidden)return;
  if((a===' '||a==='Enter')&&e.target.closest('button,a'))return;
