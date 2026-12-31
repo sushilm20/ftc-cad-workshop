@@ -4,10 +4,10 @@ let n=0,k=0,groups=[];
 const hash=()=>Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1))-1;
 function fit(){const s=Math.min(view.clientWidth/1920,view.clientHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`}
 function paint(){groups.forEach((g,i)=>g.forEach(e=>{e.classList.toggle('visible',i<k);e.classList.toggle('current-fragment',i===k-1)}))}
-function show(i,back){const old=stage.firstElementChild;n=i;const s=T[i].content.firstElementChild.cloneNode(true);
+function show(i,back){const old=stage.lastElementChild;n=i;const s=T[i].content.firstElementChild.cloneNode(true);
  const m={};s.querySelectorAll('.fragment').forEach(e=>(m[e.dataset.fragmentIndex]??=[]).push(e));groups=Object.keys(m).sort((a,b)=>a-b).map(x=>m[x]);
- k=back?groups.length:0;paint();if(back)s.classList.add('back');else if(old)s.classList.add(s.dataset.transition==='push'?'in-push':'in-fade');
- stage.replaceChildren(s);count.textContent=(i+1)+' / '+N;history.replaceState(null,'','#'+(i+1));document.title=T[i].dataset.title+' - '+document.body.dataset.day;
+ k=back?groups.length:0;paint();if(back)s.classList.add('back');else if(old)s.classList.add(s.dataset.transitionStyle?'in-wipe':s.dataset.transition==='push'?'in-push':'in-fade');
+ if(old&&!back&&s.dataset.transitionStyle){stage.replaceChildren(old,s);setTimeout(()=>old.remove(),720)}else stage.replaceChildren(s);count.textContent=(i+1)+' / '+N;history.replaceState(null,'','#'+(i+1));document.title=T[i].dataset.title+' - '+document.body.dataset.day;
  document.querySelectorAll('.grid button').forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  if(T[i+1])T[i+1].content.querySelectorAll('img').forEach(e=>{new Image().src=e.getAttribute('src')})}
 function next(){if(k<groups.length){k++;paint()}else if(n<N-1)show(n+1)}

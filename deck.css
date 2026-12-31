@@ -1,4 +1,4 @@
-@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/Barlowwght400.ttf) format("truetype")}@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/Barlowwght500.ttf) format("truetype")}@font-face{font-family:"Barlow";font-weight:600 700;font-display:swap;src:url(fonts/Barlowwght600.ttf) format("truetype")}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/BarlowCondensedwght600.ttf) format("truetype")}.stage { font-family:Barlow, Arial, sans-serif; }
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/Barlowwght400.ttf) format("truetype")}@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/Barlowwght500.ttf) format("truetype")}@font-face{font-family:"Barlow";font-weight:600 700;font-display:swap;src:url(fonts/Barlowwght600.ttf) format("truetype")}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/BarlowCondensedwght600.ttf) format("truetype")}@font-face{font-family:"Permanent Marker";font-weight:400;font-display:swap;src:url(fonts/PermanentMarker-Regular.ttf) format("truetype")}@font-face{font-family:"Patrick Hand";font-weight:400;font-display:swap;src:url(fonts/PatrickHand-Regular.ttf) format("truetype")}.stage { font-family:Barlow, Arial, sans-serif; }
 .stage section { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; background:#0D1117; color:#F4F1EA; }
 h1, h2, h3, p { margin:0; }
 .bg { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
@@ -39,12 +39,37 @@ h1, h2, h3, p { margin:0; }
 .a-ring { animation:ringin 0.4s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i) * 90ms); }
 .a-wipe { animation:wipe 0.6s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i) * 90ms); }
 .a-fade { animation:fadein 0.4s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i) * 90ms); }
+.stage section.d2 { background:#1a1d1d; color:#efece2; }
+.d2bg { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.d2g, .d2s, .d2i, .d2t { position:absolute; }
+.d2s { left:0; top:0; }
+.d2i { object-fit:contain; }
+.d2t { margin:0; font-weight:400; }
+.mk { font-family:"Permanent Marker", "Brush Script MT", cursive; }
+.ph { font-family:"Patrick Hand", "Trebuchet MS", cursive; }
+@keyframes write { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0% 0 0); } }
+@keyframes slap { from { opacity:0; transform:translate(0,-34px) rotate(1.6deg) scale(1.05); } to { opacity:1; transform:translate(0,0) rotate(0deg) scale(1); } }
+@keyframes stick { from { opacity:0; transform:scale(1.14); } to { opacity:1; transform:scale(1); } }
+@keyframes up { from { opacity:0; transform:translate(0,18px); } to { opacity:1; transform:translate(0,0); } }
+@keyframes show { from { opacity:0; } to { opacity:1; } }
+.a2-write { animation:write 0.65s cubic-bezier(.77,0,.175,1) both; animation-delay:calc(var(--i) * 65ms); }
+.a2-slap { animation:slap 0.5s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 65ms); }
+.a2-stick { animation:stick 0.34s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 65ms); }
+.a2-up { animation:up 0.45s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 65ms); }
+.a2-show { animation:show 0.4s ease both; animation-delay:calc(var(--i) * 65ms); }
+.fx-in, .fx-write, .fx-loop { opacity:0; }
+.fx-in.visible { opacity:1; animation:up .36s cubic-bezier(.23,1,.32,1) both; }
+.fx-write.visible { opacity:1; animation:write .5s cubic-bezier(.77,0,.175,1) both; }
+.fx-loop.visible { opacity:1; animation:write .45s cubic-bezier(.77,0,.175,1) both; }
+.fx-dim { opacity:.32; transition:opacity .25s ease; }
+.fx-dim.visible { opacity:1; }
 
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#07090C;color:#F4F1EA;font-family:Barlow,Arial,sans-serif;overflow:hidden}
 .view{position:fixed;inset:0 0 56px 0;overflow:hidden;cursor:default;touch-action:pan-y}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 .stage section.in-push{animation:spush .45s cubic-bezier(.2,.75,.25,1) both}.stage section.in-fade{animation:sfade .3s ease-out both}
 @keyframes spush{from{transform:translate(100%,0)}to{transform:none}}@keyframes sfade{from{opacity:0}to{opacity:1}}
+.stage section.in-wipe{animation:swipe .7s cubic-bezier(.77,0,.175,1) both}@keyframes swipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 .back *{animation:none!important}
 nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#0D1117;border-top:1px solid #243140}
 nav a,nav button{font:600 16px Barlow,Arial,sans-serif;color:#F4F1EA;background:none;border:0;text-decoration:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
